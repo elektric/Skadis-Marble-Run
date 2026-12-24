@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+test-prints/
+z_clip_test_plate.stl
+z_clip_above_track_test_plate.stl

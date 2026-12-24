@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.toy-panel {
+  @apply bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-2 border-slate-200 dark:border-slate-700 rounded-2xl shadow-toy dark:shadow-toy-dark;
+}
+
+.toy-btn {
+  @apply inline-flex items-center justify-center gap-1.5 font-bold rounded-xl transition-all active:translate-y-0.5 disabled:opacity-45 disabled:pointer-events-none;
+}
