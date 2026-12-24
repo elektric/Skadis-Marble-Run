@@ -94,25 +94,26 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
   };
 
   return (
-    <header className="pointer-events-none fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2">
-      {/* Left: Brand + Design Name + Templates */}
-      <div className="pointer-events-auto toy-panel px-3 py-2 flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 via-amber-400 to-teal-400 flex items-center justify-center text-white font-black text-sm shadow-sm">
+    <header className="pointer-events-none fixed top-2 sm:top-3 left-2 sm:left-3 right-2 sm:right-3 z-20 flex items-center justify-between gap-1.5 sm:gap-2 safe-pt">
+      {/* Left: Brand + Design Name + File + Boards */}
+      <div className="pointer-events-auto toy-panel px-2 sm:px-3 py-1.5 sm:py-2 flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-gradient-to-br from-rose-500 via-amber-400 to-teal-400 flex items-center justify-center text-white font-black text-xs sm:text-sm shadow-sm shrink-0">
           S
         </div>
         <input
           value={designName}
           onChange={(e) => setDesignName(e.target.value)}
           aria-label="Design Name"
-          className="bg-transparent font-extrabold text-sm sm:text-base text-slate-800 dark:text-slate-100 w-36 sm:w-44 focus:outline-none focus:ring-2 focus:ring-sky-400 rounded-lg px-1.5 py-0.5"
+          className="bg-transparent font-extrabold text-xs sm:text-sm lg:text-base text-slate-800 dark:text-slate-100 w-24 sm:w-36 lg:w-44 min-w-0 focus:outline-none focus:ring-2 focus:ring-sky-400 rounded-lg px-1 sm:px-1.5 py-0.5 truncate"
         />
 
         <div className="relative">
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            className="toy-btn px-2.5 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
+            className="toy-btn p-1.5 sm:px-2.5 sm:py-1.5 text-xs bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
+            title="File menu"
           >
-            <FolderOpen className="w-3.5 h-3.5" />
+            <FolderOpen className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span className="hidden md:inline">File</span>
           </button>
 
@@ -120,13 +121,13 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
             <div className="absolute left-0 mt-2 w-52 toy-panel p-2 z-50 space-y-1">
               <button
                 onClick={handleExportJson}
-                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-full flex items-center gap-2 px-2.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <Download className="w-3.5 h-3.5" /> Save JSON Backup
               </button>
               <button
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="w-full flex items-center gap-2 px-2.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
               >
                 <Upload className="w-3.5 h-3.5" /> Load JSON File
               </button>
@@ -136,7 +137,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
                   clearPieces();
                   setMenuOpen(false);
                 }}
-                className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                className="w-full flex items-center gap-2 px-2.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
               >
                 <Trash2 className="w-3.5 h-3.5" /> Clear All Pieces
               </button>
@@ -153,16 +154,16 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
 
         <button
           onClick={onOpenBoardModal}
-          className="toy-btn px-2.5 py-1.5 text-xs bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 dark:hover:bg-amber-900/80 text-amber-900 dark:text-amber-200"
+          className="toy-btn p-1.5 sm:px-2.5 sm:py-1.5 text-xs bg-amber-100 hover:bg-amber-200 dark:bg-amber-900/50 dark:hover:bg-amber-900/80 text-amber-900 dark:text-amber-200"
           title="Configure IKEA Skadis pegboards"
         >
-          <Grid2x2 className="w-3.5 h-3.5" />
+          <Grid2x2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
           <span className="hidden sm:inline">Boards</span>
         </button>
       </div>
 
-      {/* Center: Physics Simulation Controls */}
-      <div className="pointer-events-auto toy-panel px-2.5 py-1.5 flex items-center gap-1.5">
+      {/* Center: Physics Simulation Controls (desktop only; mobile uses thumb-friendly bottom dock) */}
+      <div className="pointer-events-auto hidden lg:flex toy-panel px-2.5 py-1.5 items-center gap-1.5">
         <button
           onClick={() =>
             simStatus === 'idle' ? startSimulation(1) : spawnMoreMarbles(1)
@@ -241,7 +242,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
       </div>
 
       {/* Right: Undo/Redo, Share, Theme, Export 3D Print */}
-      <div className="pointer-events-auto toy-panel px-2.5 py-1.5 flex items-center gap-1.5">
+      <div className="pointer-events-auto toy-panel px-1.5 sm:px-2.5 py-1.5 flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button
           onClick={undo}
           disabled={!canUndo}
@@ -260,7 +261,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
         </button>
         <button
           onClick={handleShareUrl}
-          className="toy-btn p-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
+          className="hidden sm:inline-flex toy-btn p-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200"
           title="Copy shareable link"
         >
           {copiedShare ? (
@@ -279,10 +280,12 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
         <button
           onClick={onOpenExportModal}
           disabled={pieceCount === 0}
-          className="toy-btn px-3.5 py-1.5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm"
+          className="toy-btn px-2.5 sm:px-3.5 py-1.5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm"
+          title="Export STLs for 3D printing"
         >
-          <Download className="w-3.5 h-3.5" />
-          Export STLs
+          <Download className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+          <span className="hidden sm:inline">Export STLs</span>
+          <span className="sm:hidden">STL</span>
         </button>
       </div>
     </header>

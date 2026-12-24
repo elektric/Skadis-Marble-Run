@@ -28,8 +28,8 @@ export const BoardManagerModal: React.FC<BoardManagerModalProps> = ({ open, onCl
   const currentFinish = boards[0]?.finish ?? 'birch';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 backdrop-blur-sm p-4">
-      <div className="toy-panel w-full max-w-lg p-5 space-y-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 backdrop-blur-sm p-3 sm:p-4">
+      <div className="toy-panel w-full max-w-lg p-4 sm:p-5 space-y-4 max-h-[90dvh] overflow-y-auto">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-lg font-black text-slate-900 dark:text-white">

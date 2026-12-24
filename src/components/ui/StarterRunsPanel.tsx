@@ -6,17 +6,26 @@ import { useDesignerStore } from '../../store/useDesignerStore';
 
 interface StarterRunsPanelProps {
   onOpenNewModal: () => void;
+  onSelectRun?: () => void;
+  embedded?: boolean;
 }
 
-export const StarterRunsPanel: React.FC<StarterRunsPanelProps> = ({ onOpenNewModal }) => {
+export const StarterRunsPanel: React.FC<StarterRunsPanelProps> = ({
+  onOpenNewModal,
+  onSelectRun,
+  embedded = false,
+}) => {
   const designName = useDesignerStore((s) => s.designName);
   const loadDocument = useDesignerStore((s) => s.loadDocument);
 
   return (
-    <div className="pointer-events-auto toy-panel p-3 space-y-3">
+    <div className={embedded ? 'p-3.5 space-y-3' : 'pointer-events-auto toy-panel p-3 space-y-3'}>
       {/* Big NEW button */}
       <button
-        onClick={onOpenNewModal}
+        onClick={() => {
+          onSelectRun?.();
+          onOpenNewModal();
+        }}
         className="toy-btn w-full py-3 px-4 text-sm font-black tracking-wide bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white shadow-md rounded-xl"
       >
         <Plus className="w-5 h-5 stroke-[2.75]" />
@@ -41,7 +50,10 @@ export const StarterRunsPanel: React.FC<StarterRunsPanelProps> = ({ onOpenNewMod
             return (
               <button
                 key={tpl.id}
-                onClick={() => loadDocument(tpl.doc)}
+                onClick={() => {
+                  loadDocument(tpl.doc);
+                  onSelectRun?.();
+                }}
                 className={`w-full text-left p-2.5 rounded-xl border-2 transition-all ${
                   isActive
                     ? 'border-sky-500 bg-sky-50/80 dark:bg-sky-950/50 shadow-sm'

@@ -8,8 +8,11 @@
   #root {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     margin: 0;
     padding: 0;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -19,4 +22,12 @@
 
 .toy-btn {
   @apply inline-flex items-center justify-center gap-1.5 font-bold rounded-xl transition-all active:translate-y-0.5 disabled:opacity-45 disabled:pointer-events-none;
+}
+
+.safe-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
 }

@@ -37,10 +37,24 @@ const CameraRig: React.FC<CameraRigProps> = ({
 }) => {
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const cameraMode = useDesignerStore((s) => s.cameraMode);
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const desiredPos = useMemo(() => new THREE.Vector3(), []);
   const desiredTarget = useMemo(() => new THREE.Vector3(), []);
   const frontSnappingRef = useRef(false);
+  const initialFramedRef = useRef(false);
+
+  // Portrait phones (aspect < 1) need extra camera distance so the full pegboard width fits cleanly
+  const aspect = size.width / Math.max(1, size.height);
+  const portraitScale = aspect < 1 ? Math.min(2.3, 1 / Math.max(0.42, aspect) * 0.78) : 1;
+
+  // Frame initial camera cleanly on portrait screens as well as desktop
+  useEffect(() => {
+    if (initialFramedRef.current) return;
+    initialFramedRef.current = true;
+    const baseDist = Math.max(66, spanWorld * 1.15) * portraitScale;
+    camera.position.set(centerWorld[0] + 10, centerWorld[1] + 6, baseDist);
+    camera.lookAt(centerWorld[0], centerWorld[1], 0);
+  }, [camera, centerWorld, spanWorld, portraitScale]);
 
   // Trigger a one-time smooth transition when entering Front view;
   // once aligned (or as soon as the user zooms/pans), release control so zooming works freely.
@@ -70,7 +84,11 @@ const CameraRig: React.FC<CameraRigProps> = ({
 
     if (cameraMode === 'front' && frontSnappingRef.current) {
       desiredTarget.set(centerWorld[0], centerWorld[1], 0);
-      desiredPos.set(centerWorld[0], centerWorld[1], Math.max(58, spanWorld * 1.15));
+      desiredPos.set(
+        centerWorld[0],
+        centerWorld[1],
+        Math.max(58, spanWorld * 1.15) * portraitScale
+      );
       camera.position.lerp(desiredPos, Math.min(1, delta * 7));
       controls.target.lerp(desiredTarget, Math.min(1, delta * 7));
       controls.update();
@@ -101,9 +119,13 @@ const CameraRig: React.FC<CameraRigProps> = ({
       enableRotate={cameraMode !== 'front'}
       enableZoom
       enablePan
+      touches={{
+        ONE: cameraMode === 'front' ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE,
+        TWO: THREE.TOUCH.DOLLY_PAN,
+      }}
       target={centerWorld}
       minDistance={12}
-      maxDistance={320}
+      maxDistance={420}
       zoomSpeed={0.42}
       rotateSpeed={0.78}
       panSpeed={0.8}
@@ -312,10 +334,10 @@ export const MarbleRunCanvas: React.FC = () => {
   const spanWorld = Math.max(mmToWorld(bounds.widthMm), mmToWorld(bounds.heightMm));
 
   return (
-    <div className="w-full h-full">
+    <div className="w-full h-full touch-none">
       <Canvas
         shadows
-        dpr={[1, 2]}
+        dpr={[1, 1.75]}
         camera={{
           position: [centerWorld[0] + 10, centerWorld[1] + 6, Math.max(66, spanWorld * 1.15)],
           fov: 40,

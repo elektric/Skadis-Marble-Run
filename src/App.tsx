@@ -4,6 +4,7 @@ import { MarbleRunCanvas } from './components/scene/MarbleRunCanvas';
 import { BoardManagerModal } from './components/ui/BoardManagerModal';
 import { ComponentPalette } from './components/ui/ComponentPalette';
 import { ExportModal } from './components/ui/ExportModal';
+import { MobileDock } from './components/ui/MobileDock';
 import { NewBoardModal } from './components/ui/NewBoardModal';
 import { PieceInspector } from './components/ui/PieceInspector';
 import { StarterRunsPanel } from './components/ui/StarterRunsPanel';
@@ -82,15 +83,18 @@ export const App: React.FC = () => {
 
       <ComponentPalette />
 
-      {/* Right sidebar: NEW button + Pre-made Runs + Selected Piece Inspector */}
-      <aside className="pointer-events-none fixed right-3 top-20 bottom-14 z-10 w-64 flex flex-col gap-2.5 overflow-y-auto">
+      {/* Right sidebar (desktop): NEW button + Pre-made Runs + Selected Piece Inspector */}
+      <aside className="pointer-events-none hidden lg:flex fixed right-3 top-20 bottom-14 z-10 w-64 flex-col gap-2.5 overflow-y-auto">
         <StarterRunsPanel onOpenNewModal={() => setNewModalOpen(true)} />
         <PieceInspector />
       </aside>
 
+      {/* Mobile & tablet bottom dock + slide-up drawers */}
+      <MobileDock onOpenNewModal={() => setNewModalOpen(true)} />
+
       {/* Live simulation feedback badges */}
       {simStatus !== 'idle' && (finishedCount > 0 || diagnostics.length > 0) && (
-        <div className="fixed bottom-4 right-4 z-20 flex flex-col items-end gap-2 max-w-xs">
+        <div className="fixed top-16 lg:top-auto lg:bottom-4 right-2 sm:right-4 z-20 flex flex-col items-end gap-1.5 sm:gap-2 max-w-[260px] sm:max-w-xs pointer-events-none">
           {finishedCount > 0 && (
             <div className="toy-panel px-3.5 py-2 flex items-center gap-2 text-xs font-extrabold text-emerald-700 dark:text-emerald-300 border-emerald-300 dark:border-emerald-700">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
